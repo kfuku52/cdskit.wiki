@@ -1,4 +1,4 @@
-`cdskit parsegb` converts the GenBank file with the sequence name formatting.
+`cdskit parsegb` converts a [GenBank-formatted file](https://www.ncbi.nlm.nih.gov/Sitemap/samplerecord.html) with the sequence name formatting.
 
 ### Example
 
