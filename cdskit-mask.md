@@ -1,10 +1,12 @@
 `cdskit mask` masks ambiguous and/or stop codons.
 
-### Example command
-`cdskit mask --seqfile input.fasta --outfile output.fasta`
-
+### Example
 ```
-# input.fasta
+cdskit mask --seqfile input.fasta --outfile output.fasta
+```
+
+#### input.fasta
+```
 >stop
 ---ATGTAAATTATGTTGAAG---
 >ambiguous1
@@ -15,8 +17,8 @@
 ---ATGTAAATT--GTTGANG---
 ```
 
+#### output.fasta
 ```
-# output.fasta
 >stop
 ---ATGNNNATTATGTTGAAG---
 >ambiguous1
