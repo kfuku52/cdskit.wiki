@@ -1,12 +1,14 @@
 `cdskit printseq` prints a subset of sequences with a regex.
 
-### Example command
+### Example
+
+#### Command
 ```
-cdskit printseq -s input.fasta -n seq_[AG]
+cdskit printseq -s input.fasta -n seq_[AG] -o output.fasta
 ```
 
+#### input.fasta
 ```
-# input.fasta
 >seq_A
 AAAAAAAAAAAA
 >seq_T
@@ -17,8 +19,8 @@ GGGGGGGGGGGG
 CCCCCCCCCCCC
 ```
 
+#### output.fasta
 ```
-# output
 >seq_A
 AAAAAAAAAAAA
 >seq_G
