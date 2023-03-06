@@ -1,0 +1,41 @@
+`cdskit pad` makes nucleotide sequences in-frame by head and tail paddings.
+
+### Example command
+
+`cdskit pad --seqfile input.fasta --outfile output.fasta`
+
+```
+# input.fasta
+>miss_1nt_5prime
+TGCTAAGCGGTAATCTAAGCGGTAATTGA
+>miss_2nt_5prime
+GCTAAGCGGTAATCTAAGCGGTAATTGA
+>miss_1nt_3prime
+ATGCTAAGCGGTAATCTAAGCGGTAATTG
+>miss_2nt_3prime
+ATGCTAAGCGGTAATCTAAGCGGTAATT
+>miss_1nt_both
+TGCTAAGCGGTAATCTAAGCGGTAATTG
+>miss_2nt_both
+GCTAAGCGGTAATCTAAGCGGTAATT
+>complete
+ATGCTAAGCGGTAATCTAAGCGGTAATTGA
+```
+
+```
+# output.fasta
+>miss_1nt_5prime
+NTGCTAAGCGGTAATCTAAGCGGTAATTGA
+>miss_2nt_5prime
+NNGCTAAGCGGTAATCTAAGCGGTAATTGA
+>miss_1nt_3prime
+ATGCTAAGCGGTAATCTAAGCGGTAATTGN
+>miss_2nt_3prime
+ATGCTAAGCGGTAATCTAAGCGGTAATTNN
+>miss_1nt_both
+NTGCTAAGCGGTAATCTAAGCGGTAATTGN
+>miss_2nt_both
+NNGCTAAGCGGTAATCTAAGCGGTAATTNN
+>complete
+ATGCTAAGCGGTAATCTAAGCGGTAATTGA
+```
