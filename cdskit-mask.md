@@ -1,6 +1,8 @@
 `cdskit mask` masks ambiguous and/or stop codons.
 
 ### Example
+
+#### Command
 ```
 cdskit mask --seqfile input.fasta --outfile output.fasta
 ```
