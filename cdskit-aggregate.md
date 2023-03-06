@@ -1,10 +1,14 @@
 `cdskit aggregate` extracts the longest sequences combined with a sequence name regex.
 
-### Example command
-`cdskit aggregate --seqfile input.fasta --outfile output.fasta --expression ":.*" "\|.*"`
+### Example
 
+#### Command
 ```
-# input.fasta
+cdskit aggregate --seqfile input.fasta --outfile output.fasta --expression ":.*" "\|.*"
+```
+
+#### input.fasta
+```
 >seq1:1.length=30nt
 ATGCTAAGCGGTAATCTAAGCGGTAATTGA
 >seq1:2.length=27nt
@@ -17,8 +21,8 @@ ATGTCGGAATTGCGAGTAAGCACCAGCTTCTCAAAACCAAAATAA
 ATGTCGAGATCCCGAGAATTGCGAGTAAGCACCAGCTTCTCAAAACCAAAATAA
 ```
 
+#### output.fasta
 ```
-# output.fasta
 >seq1:3.length=33nt
 ATGCAACTAAGCGGTAATCTAAGCGGTAATTGA
 >seq2|2.length=54nt
