@@ -1,10 +1,14 @@
 `cdskit hammer` removes less-occupied codon columns from a gappy alignment.
 
-### Example command
-`cdskit hammer --seqfile input.fasta --outfile output.fasta --nail 4`
+### Example
 
+#### Command
 ```
-# input.fasta
+cdskit hammer --seqfile input.fasta --outfile output.fasta --nail 4
+```
+
+#### input.fasta
+```
 >seq1
 ---ATGTAAATTATGTTGAAG---TGATGA---
 >seq2
@@ -19,8 +23,8 @@
 ---ATGTAAATT---TTGANG---TATTGATTTTCATCA
 ```
 
+#### output.fasta
 ```
-# output.fasta
 >seq1
 ATGATTATGTTGTGA
 >seq2
