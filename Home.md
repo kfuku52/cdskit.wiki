@@ -1,158 +1,25 @@
-# CDSKIT subcommands
+## Setting up
 
-[cdskit printseq](): Print a subset of sequences with regex
+- [Installation and dependencies](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies)
 
-### Making nucleotide sequences in-frame by N-padding
+## CDSKIT commands
 
-`cdskit pad --seqfile input.fasta --outfile output.fasta`
+[`accession2fasta`](https://github.com/kfuku52/cdskit/wiki/cdskit-accession2fasta): Retrieving fasta sequences from a list of GenBank accessions
 
-```
-# input.fasta
->miss_1nt_5prime
-TGCTAAGCGGTAATCTAAGCGGTAATTGA
->miss_2nt_5prime
-GCTAAGCGGTAATCTAAGCGGTAATTGA
->miss_1nt_3prime
-ATGCTAAGCGGTAATCTAAGCGGTAATTG
->miss_2nt_3prime
-ATGCTAAGCGGTAATCTAAGCGGTAATT
->miss_1nt_both
-TGCTAAGCGGTAATCTAAGCGGTAATTG
->miss_2nt_both
-GCTAAGCGGTAATCTAAGCGGTAATT
->complete
-ATGCTAAGCGGTAATCTAAGCGGTAATTGA
-```
+[`aggregate`](https://github.com/kfuku52/cdskit/wiki/cdskit-aggregate): Extracting the longest sequences combined with a sequence name regex
 
-```
-# output.fasta
->miss_1nt_5prime
-NTGCTAAGCGGTAATCTAAGCGGTAATTGA
->miss_2nt_5prime
-NNGCTAAGCGGTAATCTAAGCGGTAATTGA
->miss_1nt_3prime
-ATGCTAAGCGGTAATCTAAGCGGTAATTGN
->miss_2nt_3prime
-ATGCTAAGCGGTAATCTAAGCGGTAATTNN
->miss_1nt_both
-NTGCTAAGCGGTAATCTAAGCGGTAATTGN
->miss_2nt_both
-NNGCTAAGCGGTAATCTAAGCGGTAATTNN
->complete
-ATGCTAAGCGGTAATCTAAGCGGTAATTGA
-```
+[`backtrim`](https://github.com/kfuku52/cdskit/wiki/cdskit-backtrim): Back-translating a trimmed protein alignment
 
-### Extracting longest sequences among isoforms using regular expression
+[`hammer`](https://github.com/kfuku52/cdskit/wiki/cdskit-hammer): Removing less-occupied codon columns from a gappy alignment
 
-`cdskit aggregate --seqfile input.fasta --outfile output.fasta --expression ":.*" "\|.*"`
+[`mask`](https://github.com/kfuku52/cdskit/wiki/cdskit-mask): Masking ambiguous and/or stop codons
 
-```
-# input.fasta
->seq1:1.length=30nt
-ATGCTAAGCGGTAATCTAAGCGGTAATTGA
->seq1:2.length=27nt
-ATGCTAAGCGGTAATCTAAGCGGTTGA
->seq1:3.length=33nt
-ATGCAACTAAGCGGTAATCTAAGCGGTAATTGA
->seq2|1.length=45nt
-ATGTCGGAATTGCGAGTAAGCACCAGCTTCTCAAAACCAAAATAA
->seq2|2.length=54nt
-ATGTCGAGATCCCGAGAATTGCGAGTAAGCACCAGCTTCTCAAAACCAAAATAA
-```
+[`pad`](https://github.com/kfuku52/cdskit/wiki/cdskit-pad): Making nucleotide sequences in-frame by head and tail paddings
 
-```
-# output.fasta
->seq1:3.length=33nt
-ATGCAACTAAGCGGTAATCTAAGCGGTAATTGA
->seq2|2.length=54nt
-ATGTCGAGATCCCGAGAATTGCGAGTAAGCACCAGCTTCTCAAAACCAAAATAA
-```
-### Masking ambiguous and/or stop codons
-`cdskit mask --seqfile input.fasta --outfile output.fasta`
+[`parsegb`](https://github.com/kfuku52/cdskit/wiki/cdskit-parsegb): Converting the GenBank format
 
-```
-# input.fasta
->stop
----ATGTAAATTATGTTGAAG---
->ambiguous1
----ATGTNAATTATGTTGAAG---
->ambiguous2
----ATGT-AATTATGTTGAAG---
->all
----ATGTAAATT--GTTGANG---
-```
+[`printseq`](https://github.com/kfuku52/cdskit/wiki/cdskit-printseq): Print a subset of sequences with a regex
 
-```
-# output.fasta
->stop
----ATGNNNATTATGTTGAAG---
->ambiguous1
----ATGNNNATTATGTTGAAG---
->ambiguous2
----ATGNNNATTATGTTGAAG---
->all
----ATGNNNATTNNNTTGNNN---
-```
+[`rmseq`](https://github.com/kfuku52/cdskit/wiki/cdskit-rmseq): Removing a subset of sequences by using a sequence name regex and by detecting problematic sequence characters.
 
-## Back-translating trimmed protein alignment
-`cdskit backtrim --seqfile untrimmed_codon.fasta --trimmed_aa_aln trimmed_protein.fasta --outfile trimmed_codon.fasta`
-
-![](https://github.com/kfuku52/cdskit/blob/master/img/backtrim.svg)
-
-## Hammer down long sequences
-`cdskit hammer --seqfile input.fasta --outfile output.fasta --nail 4`
-
-```
-# input.fasta
->seq1
----ATGTAAATTATGTTGAAG---TGATGA---
->seq2
----ATGTNAATTATGTTGAAG---TATTGA---
->seq3
----ATGTGAATTATGTTGAAG---TATTGA---
->seq4
----ATGTAAATT---TTGANG---TATTGATTTTCATCA
->seq5
----ATGTAAATTATGTTGANG---TATTGATTTTCATCA
->seq6
----ATGTAAATT---TTGANG---TATTGATTTTCATCA
-```
-
-```
-# output.fasta
->seq1
-ATGATTATGTTGTGA
->seq2
-ATGATTATGTTGTAT
->seq3
-ATGATTATGTTGTAT
->seq4
-ATGATT---TTGTAT
->seq5
-ATGATTATGTTGTAT
->seq6
-ATGATT---TTGTAT
-```
-
-## Print a subset of sequences with regex
-`cdskit printseq -s input.fasta -n seq_[AG]`
-
-```aidl
-# input.fasta
->seq_A
-AAAAAAAAAAAA
->seq_T
-TTTTTTTTTTTT
->seq_G
-GGGGGGGGGGGG
->seq_C
-CCCCCCCCCCCC
-```
-
-```aidl
-# output
->seq_A
-AAAAAAAAAAAA
->seq_G
-GGGGGGGGGGGG
-```
+[`stats`](https://github.com/kfuku52/cdskit/wiki/cdskit-stats): Printing sequence statistics.
