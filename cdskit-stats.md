@@ -1,0 +1,22 @@
+`cdskit stats` prints sequence statistics.
+
+### Example command
+```
+cdskit stats --seqfile input.fasta
+```
+
+```
+# input.fasta
+>scaffold_1
+GTCTTGTCCgggcagtcccttggcctcagtgattatgtggtagatgaagc
+gggttgtacgttccaatagtgggtatcagagtttttgttatccccttctc
+ttgaccagaatatttcaggaccttggagtccctttgcatagagccgaatc
+tagaatttcaggcagctctaatgttgtgactgcatcttcgctctataatt
+tcaatttggtcaaggttaa...
+```
+```
+# stdout
+Number of sequences: 2
+Total length: 62,067,787
+Total softmasked length: 38,082,422
+```
