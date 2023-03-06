@@ -1,4 +1,4 @@
-`cdskit hammer` removes less-occupied codon columns from a gappy alignment. To remove gap-only sites, specify `--nail 1`.
+`cdskit hammer` removes less-occupied codon columns from a gappy alignment. To remove gap-only sites, specify `--nail 1`. To remove all gap-containing sites, specify `--nail all`.
 
 ### Example
 
