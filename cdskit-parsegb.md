@@ -4,7 +4,7 @@
 
 #### Command
 ```
-parsegb -s input.gb -o output.fasta
+cdskit parsegb -s input.gb -o output.fasta
 ```
 
 #### input.gb
