@@ -2,6 +2,14 @@
 
 - [Installation and dependencies](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies)
 
+## Note on Localization Commands
+
+`localize` and `localize-learn` were removed from `master` in `v0.20.0`.
+
+The localization implementation and benchmarks are maintained on the `codex/localize` branch:
+
+- https://github.com/kfuku52/cdskit/tree/codex/localize
+
 ## CDSKIT commands
 
 - [`accession2fasta`](https://github.com/kfuku52/cdskit/wiki/cdskit-accession2fasta): Retrieving fasta sequences from a list of GenBank accessions
