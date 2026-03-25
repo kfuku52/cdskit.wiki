@@ -1,19 +1,19 @@
-# cdskit longestcds
+# cdskit longestorf
 
-`cdskit longestcds` searches six translated frames (3 on `+` strand and 3 on `-` strand) and returns the longest CDS candidate for each input sequence.
+`cdskit longestorf` searches six translated frames (3 on `+` strand and 3 on `-` strand) and returns the longest CDS candidate for each input sequence.
 
 ### Example
 
 #### Command
 
-    cdskit longestcds --seqfile unaligned_nt.fasta --outfile longest_cds.fasta --codontable 1 --annotate_seqname yes
+    cdskit longestorf --seqfile unaligned_nt.fasta --outfile longest_orf.fasta --codontable 1 --annotate_seqname yes
 
 #### unaligned_nt.fasta
 
     >seq1
     AAAATGAAACCCTAGGGGATGAAAAAAACCCCTGAATGATGCCCTAA
 
-#### longest_cds.fasta
+#### longest_orf.fasta
 
     >seq1 strand=+ frame=1 start=19 end=39 nt_len=21 aa_len=7 category=complete
     ATGAAAAAAACCCCTGAATGA
@@ -21,7 +21,7 @@
 ### Multiple ORFs in one sequence
 
 For `seq1`, multiple complete ORFs exist in the same frame (`+`, frame 1).  
-`cdskit longestcds` selects the longest one.
+`cdskit longestorf` selects the longest one.
 
     Sequence (+, frame 1 codons):
     AAA | ATG AAA CCC TAG | GGG | ATG AAA AAA ACC CCT GAA TGA | TGC CCT ...
