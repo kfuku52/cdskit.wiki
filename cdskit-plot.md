@@ -2,7 +2,7 @@
 
 `cdskit plot` renders codon-aware visual summaries from aligned CDS data. The command supports three plotting modes:
 
-- `summary`: Alignment-level QC summary with occupancy and ambiguity lines, threshold overlays, stop-codon markers, and a keep/remove strip.
+- `summary`: Alignment-level QC summary with a clean-fraction line, threshold overlay, stop-codon markers, and a keep/remove strip.
 - `map`: Sequence-by-site codon-state map that highlights complete, missing, ambiguous, and stop codons.
 - `msa`: Nucleotide alignment view with amino-acid site numbers, nucleotide site numbers, consensus amino acid/codon rows, and a per-codon amino-acid frequency logo.
 
@@ -13,18 +13,22 @@ The default output format is PDF. Use `--format pdf|svg|png`, or let `--outfile`
 #### Summary plot
 
 ```bash
-cdskit plot --seqfile alignment.fasta --mode summary --outfile qc-summary.pdf
+cdskit plot --seqfile alignment.fasta --mode summary --outfile qc-summary.pdf --min_clean_fraction 0.9
 ```
 
-This mode is useful for choosing occupancy and ambiguity thresholds before trimming or filtering.
+This mode is useful for choosing a clean-codon fraction threshold before trimming.
+
+![cdskit plot summary](images/cdskit-plot-summary.png)
 
 #### Codon-state map
 
 ```bash
-cdskit plot --seqfile alignment.fasta --mode map --outfile codon-map.svg --format svg
+cdskit plot --seqfile alignment.fasta --mode map --outfile codon-map.svg --format svg --min_clean_fraction 0.9
 ```
 
-This mode shows how each sequence behaves at each codon site and includes the keep/remove strip derived from the same filtering thresholds used by `trimcodon`.
+This mode shows how each sequence behaves at each codon site and includes the keep/remove strip derived from the same clean-fraction threshold used by `trimcodon`.
+
+![cdskit plot map](images/cdskit-plot-map.png)
 
 #### MSA view
 
@@ -33,6 +37,8 @@ cdskit plot --seqfile alignment.fasta --mode msa --outfile alignment-view.pdf --
 ```
 
 This mode draws the nucleotide alignment as codon-aware blocks. Each sequence row is split into amino-acid and codon panels, and the consensus plus AA-frequency logo are shown above the alignment. `--wrap` must be a multiple of three.
+
+![cdskit plot msa](images/cdskit-plot-msa.png)
 
 ### Common options
 
@@ -45,16 +51,16 @@ This mode draws the nucleotide alignment as codon-aware blocks. Each sequence ro
 
 ### Threshold-related options
 
-- `--min_occupancy FLOAT`: Minimum occupancy threshold shown in `summary` and used in keep/remove classification.
-- `--max_ambiguous_fraction FLOAT`: Maximum ambiguity threshold shown in `summary` and used in keep/remove classification.
-- `--drop_stop_codon yes|no`: Treat stop-codon sites as removed in the keep/remove strip.
+- `--min_clean_fraction FLOAT`: Minimum fraction of sequences with a clean codon required to keep a codon site in `summary` and `map`.
+
+A clean codon contains no missing character (`-`, `?`, or `.`), no ambiguous nucleotide (`N`, `R`, `Y`, etc.), and no unambiguous stop codon.
 
 ### Layout options
 
 - `--row_height INT`: Row height for `map` and `msa`.
 - `--label_width INT`: Width reserved for sequence labels in `map` and `msa`.
 - `--wrap INT`: Number of nucleotide columns per block in `msa`. Must be divisible by three.
-- `--top_n INT`: Number of high-ambiguity sequences shown in the side bar chart for `summary` and `map`.
+- `--top_n INT`: Number of high-ambiguity sequences shown in the side bar chart for `summary` and `map`. The default is `0`, which hides the side chart.
 
 ### Input requirements
 

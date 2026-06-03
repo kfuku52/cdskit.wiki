@@ -5,25 +5,25 @@
 ### Example
 
 ```bash
-cdskit filter --seqfile input.fasta --outfile filtered.fasta --drop_internal_stop yes --max_ambiguous_codon_rate 0.1 --dedup keep-longest
+cdskit filter --seqfile input.fasta --outfile filtered.fasta --drop_internal_stop yes --min_clean_codon_fraction 0.8 --dedup keep-longest
 ```
 
 ### What can be filtered
 
 - Non-triplet sequence lengths.
-- Gap-only sequences.
 - Sequences with internal in-frame stop codons.
-- Sequences whose ambiguous-codon rate exceeds a threshold.
+- Sequences whose clean-codon fraction is below a threshold.
 - Duplicate IDs, resolved by `keep-first` or `keep-longest`.
 
 ### Key options
 
 - `--drop_non_triplet yes|no`: Drop sequences whose length is not divisible by three.
-- `--drop_gap_only yes|no`: Drop sequences composed entirely of missing characters.
 - `--drop_internal_stop yes|no`: Drop sequences with internal stop codons.
-- `--max_ambiguous_codon_rate FLOAT`: Maximum allowed ambiguous-codon fraction.
+- `--min_clean_codon_fraction FLOAT`: Minimum fraction of clean codons required to retain a sequence.
 - `--dedup no|keep-first|keep-longest`: Duplicate-ID handling after filtering.
 - `--report PATH`: Optional JSON or TSV report listing kept and dropped IDs.
+
+A clean codon contains no missing character (`-`, `?`, or `.`), no ambiguous nucleotide (`N`, `R`, `Y`, etc.), and no unambiguous stop codon.
 
 ### Notes
 

@@ -1,28 +1,27 @@
 # cdskit trimcodon
 
-`cdskit trimcodon` removes aligned codon columns using occupancy and ambiguity thresholds.
+`cdskit trimcodon` removes aligned codon columns using a clean-codon fraction threshold.
 
 ### Example
 
 ```bash
-cdskit trimcodon --seqfile alignment.fasta --outfile trimmed.fasta --min_occupancy 0.8 --max_ambiguous_fraction 0.1 --drop_stop_codon yes
+cdskit trimcodon --seqfile alignment.fasta --outfile trimmed.fasta --min_clean_fraction 0.8
 ```
 
 ### How sites are evaluated
 
 For each codon column, `cdskit trimcodon` records:
 
-- occupancy: fraction of sequences with a non-missing codon
-- ambiguous fraction: fraction of occupied codons that are ambiguous
-- stop-codon presence
+- clean fraction: fraction of sequences with a clean codon
+- clean, missing, ambiguous, and stop-codon counts
 
-Sites are retained only if they satisfy all requested thresholds.
+Sites are retained when their clean fraction is at least `--min_clean_fraction`.
+
+A clean codon contains no missing character (`-`, `?`, or `.`), no ambiguous nucleotide (`N`, `R`, `Y`, etc.), and no unambiguous stop codon.
 
 ### Key options
 
-- `--min_occupancy FLOAT`: Minimum occupancy required to retain a site.
-- `--max_ambiguous_fraction FLOAT`: Maximum allowed ambiguous-codon fraction among occupied codons.
-- `--drop_stop_codon yes|no`: Remove sites containing unambiguous stop codons.
+- `--min_clean_fraction FLOAT`: Minimum fraction of sequences with a clean codon required to retain a site.
 - `--report PATH`: Optional JSON or TSV site-level report.
 
 ### Notes
