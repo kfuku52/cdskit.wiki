@@ -39,6 +39,31 @@ cdskit localize \
   --report localize.tsv
 ```
 
+#### Example input and output
+
+Example protein FASTA input:
+
+```fasta
+>seq_sp
+MKKLLLLLLLLLLAVAVAASAASA
+>seq_mtp
+MRRKRRAARAKRRNQAAARRRAA
+```
+
+Example command:
+
+```bash
+cdskit localize --seqfile proteins.faa --seqtype protein --model targeting5 --report localize.tsv
+```
+
+Example TSV output, with probabilities shortened for readability:
+
+```tsv
+seq_id	predicted_class	p_noTP	p_SP	p_mTP	p_cTP	p_lTP	p_peroxisome	perox_signal_type
+seq_sp	SP	0.0004	0.9979	0.0009	0.0004	0.0004	0.0	none
+seq_mtp	mTP	0.0742	0.0099	0.9122	0.0007	0.0029	0.0	none
+```
+
 ### Input requirements
 
 - CDS input is the default.
