@@ -2,14 +2,6 @@
 
 - [Installation and dependencies](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies)
 
-## Localization prediction
-
-`cdskit localize` is available on `master` in `v0.23.0` and later.
-It can use the pretrained `targeting5` model for TargetP-compatible
-`noTP`, `SP`, `mTP`, `cTP`, and `lTP` prediction.
-
-- [cdskit localize](https://github.com/kfuku52/cdskit/wiki/cdskit-localize)
-
 ## CDSKIT commands
 
 - [`accession2fasta`](https://github.com/kfuku52/cdskit/wiki/cdskit-accession2fasta): Retrieving fasta sequences from a list of GenBank accessions
