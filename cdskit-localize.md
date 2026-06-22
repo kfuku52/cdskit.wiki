@@ -20,6 +20,22 @@ cdskit localize \
   --report localize.tsv
 ```
 
+#### Experimental peroxisome-head model
+
+The prerelease alias `targeting5-perox-deeploc21-et-v1` adds a CPU-runtime
+ExtraTrees peroxisome sequence-label head to the `targeting5` model. It is
+strongest for PTS-like peroxisomal targeting signals and should not yet be
+treated as a broad peroxisome-associated localization detector.
+
+```bash
+cdskit localize \
+  --seqfile proteins.faa \
+  --seqtype protein \
+  --model targeting5-perox-deeploc21-et-v1 \
+  --organism_group non_plant \
+  --report localize.tsv
+```
+
 CDS input is translated in frame before prediction:
 
 ```bash
@@ -101,6 +117,7 @@ probability column per model label.
 | Alias | Labels | Notes |
 | --- | --- | --- |
 | `targeting5` | `noTP`, `SP`, `mTP`, `cTP`, `lTP` | TargetP-compatible pretrained model; downloaded and checksum-verified on first use |
+| `targeting5-perox-deeploc21-et-v1` | `noTP`, `SP`, `mTP`, `cTP`, `lTP`, `p_peroxisome` | Experimental prerelease with a DeepLoc21-trained ExtraTrees peroxisome sequence-label head; downloaded and checksum-verified on first use |
 
 ### Training custom models
 
@@ -120,4 +137,5 @@ cdskit localize-learn \
 ### Related pages
 
 - [targeting5-v1 model details](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-targeting5-v1)
+- [experimental peroxisome head](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-peroxisome-head)
 - [localize benchmarks and development notes](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-benchmarks-and-notes)
