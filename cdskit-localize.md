@@ -1,7 +1,7 @@
 # cdskit localize
 
 `cdskit localize` predicts localization labels from CDS or protein FASTA input.
-It accepts two model families:
+It accepts these model families:
 
 - Targeting-peptide models trained by `cdskit localize-learn` for `noTP`, `SP`,
   `mTP`, `cTP`, `lTP`, plus peroxisome targeting probability.
