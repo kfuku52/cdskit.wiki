@@ -2,13 +2,13 @@
 
 - [Installation and dependencies](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies)
 
-## Note on Localization Commands
+## Localization prediction
 
-`localize` and `localize-learn` were removed from `master` in `v0.20.0`.
+`cdskit localize` is available on `master` in `v0.23.0` and later.
+It can use the pretrained `targeting5` model for TargetP-compatible
+`noTP`, `SP`, `mTP`, `cTP`, and `lTP` prediction.
 
-The localization implementation and benchmarks are maintained on the `codex/localize` branch:
-
-- https://github.com/kfuku52/cdskit/tree/codex/localize
+- [cdskit localize](https://github.com/kfuku52/cdskit/wiki/cdskit-localize)
 
 ## CDSKIT commands
 
@@ -35,6 +35,8 @@ The localization implementation and benchmarks are maintained on the `codex/loca
 - [`label`](https://github.com/kfuku52/cdskit/wiki/cdskit-label): Modifying sequence labels
 
 - [`longestorf`](https://github.com/kfuku52/cdskit/wiki/cdskit-longestorf): Finding the longest ORF by six-frame translation (+/- strands, 3 frames each)
+
+- [`localize`](https://github.com/kfuku52/cdskit/wiki/cdskit-localize): Predicting targeting peptide classes (`noTP`, `SP`, `mTP`, `cTP`, `lTP`) or compatible multi-label localization models from CDS or protein input
 
 - [`mask`](https://github.com/kfuku52/cdskit/wiki/cdskit-mask): Masking ambiguous and/or stop codons
 
