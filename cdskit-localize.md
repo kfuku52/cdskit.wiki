@@ -134,8 +134,13 @@ cdskit localize-learn \
   --model_out localize_model.json
 ```
 
+See [cdskit localize-learn](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-learn)
+for input table format, UniProt download mode, model choices, and fair
+evaluation options.
+
 ### Related pages
 
 - [targeting5-v1 model details](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-targeting5-v1)
+- [training custom localize models](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-learn)
 - [experimental peroxisome head](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-peroxisome-head)
 - [localize benchmarks and development notes](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-benchmarks-and-notes)
