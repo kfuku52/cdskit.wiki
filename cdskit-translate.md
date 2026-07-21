@@ -2,26 +2,26 @@
 
 `cdskit translate` converts CDS nucleotide sequences to amino-acid sequences.
 
-### Example
+## Example
 
 ```bash
-cdskit translate --seqfile cds.fasta --outfile proteins.fasta --codontable 1
+cdskit translate --seq_file cds.fasta --out_file proteins.fasta --codon_table 1
 ```
 
-### Stop-aware translation
+## Stop-aware translation
 
 ```bash
-cdskit translate --seqfile cds.fasta --outfile proteins.fasta --to_stop yes
+cdskit translate --seq_file cds.fasta --out_file proteins.fasta --to_stop yes
 ```
 
 With `--to_stop yes`, translation stops at the first in-frame stop codon.
 
-### Key options
+## Key options
 
-- `--codontable INT`: NCBI codon table ID.
+- `--codon_table INT`: NCBI codon table ID.
 - `--to_stop yes|no`: Stop translation at the first stop codon instead of emitting `*`.
 
-### Notes
+## Notes
 
 - Input sequences must be DNA and their lengths must be multiples of three.
 - Gap-only codons translate to `-`.

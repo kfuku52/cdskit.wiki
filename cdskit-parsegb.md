@@ -1,13 +1,28 @@
-`cdskit parsegb` converts a [GenBank-formatted file](https://www.ncbi.nlm.nih.gov/Sitemap/samplerecord.html) with the sequence name formatting.
+# cdskit parsegb
 
-### Example
+`cdskit parsegb` converts a
+[GenBank-formatted file](https://www.ncbi.nlm.nih.gov/Sitemap/samplerecord.html)
+to FASTA and constructs sequence IDs from record metadata.
 
-#### Command
+## Key options
+
+- `--extract_cds yes|no` extracts the first CDS feature from each record
+  (`yes` by default). Records without a CDS are reported and omitted. Use `no`
+  to export whole record sequences.
+- `--seq_name_format STR` selects underscore-separated metadata fields for
+  output IDs. The default is `organism_accessions`.
+- `--list_seq_name_keys yes` prints the available annotation keys and values
+  to standard error before conversion.
+- `--in_seq_format` must be `genbank` or `gb`; `genbank` is the default.
+
+## Example
+
+### Command
 ```
-cdskit parsegb -s input.gb -o output.fasta
+cdskit parsegb --seq_file input.gb --out_file output.fasta
 ```
 
-#### input.gb
+### input.gb
 ```
 LOCUS       NM_001080339             906 bp    mRNA    linear   MAM 11-OCT-2020
 DEFINITION  Bos taurus lysozyme (renal amyloidosis) (LYZ1), mRNA.
@@ -193,7 +208,7 @@ ORIGIN
 //
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >Bos_taurus_NM_001080339
 ATGAAGGCTCTCATTATTCTGGGGTTTCTCTTCCTTTCTGTTGCTGTCCAGGGCAAGGTC

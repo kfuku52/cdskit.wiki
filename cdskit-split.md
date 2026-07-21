@@ -1,13 +1,16 @@
-`cdskit split` splits 1st, 2nd, and 3rd codon positions of the input codon sequences.
+# cdskit split
 
-### Example
+`cdskit split` writes the first, second, and third codon positions of an
+aligned CDS to three separate sequence files.
 
-#### Command
+## Example
+
+### Command
 ```
-cdskit split --seqfile input.fasta
+cdskit split --seq_file input.fasta --prefix output
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 ATGAACCCAGCCGCTCAACTGCTGCGCATGCGCAGCGCT
@@ -49,7 +52,7 @@ ATGAACCCAGCCGCTCAACTGCTGCGCATGCGCAGCGCT
 ------------------ATGACTTCAAAGCTACTGCCC
 ```
 
-#### 1st_codon_positions.fasta
+### output_1st_codon_positions.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 AACGGCCCCACAG
@@ -91,7 +94,7 @@ AACGGCCCCACAG
 ------AATACCC
 ```
 
-#### 2nd_codon_positions.fasta
+### output_2nd_codon_positions.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 TACCCATTGTGGC
@@ -133,7 +136,7 @@ TACCCATTGTGGC
 ------TCCATTC
 ```
 
-#### 3rd_codon_positions.fasta
+### output_3rd_codon_positions.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 GCACTAGGCGCCT
@@ -174,3 +177,12 @@ GCACTAGGCGCCT
 >Drosophila_melanogaster_AE014297.3_cds_AAF56245.1_28374
 ------GTAGAGC
 ```
+
+## Output naming
+
+`--prefix PREFIX` produces
+`PREFIX_1st_codon_positions.FORMAT`,
+`PREFIX_2nd_codon_positions.FORMAT`, and
+`PREFIX_3rd_codon_positions.FORMAT`. If no prefix is supplied, the input path
+is used; standard input uses `stdin`. Input sequences must be nucleotide data
+with lengths divisible by three.

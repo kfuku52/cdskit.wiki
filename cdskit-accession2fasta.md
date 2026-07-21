@@ -1,13 +1,33 @@
-`cdskit accession2fasta` retrieves fasta sequences from a list of [GenBank](https://www.ncbi.nlm.nih.gov/genbank/) accessions.
+# cdskit accession2fasta
 
-### Example
+`cdskit accession2fasta` retrieves FASTA sequences from a list of
+[GenBank](https://www.ncbi.nlm.nih.gov/genbank/) accessions through NCBI
+E-utilities. Put one accession on each line of the input text file.
 
-#### Command
+## Key options
+
+- `--accession_file PATH` is required.
+- `--email ADDRESS` identifies requests to NCBI and is recommended for
+  production or repeated downloads.
+- `--extract_cds yes|no` extracts the first CDS feature from each record
+  (`yes` by default). Records without a CDS are reported and omitted. Use `no`
+  to retain whole GenBank record sequences.
+- `--seq_name_format STR` selects underscore-separated metadata fields for
+  output IDs. Use `--list_seq_name_keys yes` to inspect available fields.
+- `--out_file -` writes FASTA to standard output; this is the default.
+
+Retrieval depends on NCBI availability. The command reports accessions that
+could not be retrieved, so check standard error before treating the output as
+complete.
+
+## Example
+
+### Command
 ```
-cdskit accession2fasta --accession_file input.txt -o output.fasta
+cdskit accession2fasta --accession_file input.txt --out_file output.fasta
 ```
 
-#### input.txt
+### input.txt
 ```
 FM211860.1
 FM211829.1
@@ -16,7 +36,7 @@ FM211842.1
 FM211850.1
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >Orthoclada_laxa_FM211860
 TCACCCATGTCCTCTACAACCTCTCCCCCGCCGAGCTGTACGAGCAGGCGATCAAGTACG

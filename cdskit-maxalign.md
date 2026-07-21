@@ -8,41 +8,56 @@ CDSKIT computes alignment area in **codon units (3 nt)**:
 
 A complete codon site is a codon column where every retained sequence has no missing character in that codon.
 
-### Example
+## Example
 
 In this example, CDSKIT removes one gap-heavy sequence and keeps codon sites that are complete in the retained set.
 
-#### Command
+### Command
 
-    cdskit maxalign --seqfile input.fasta --outfile output.fasta --mode exact
+```bash
+cdskit maxalign --seq_file input.fasta --out_file output.fasta --mode exact
+```
 
-#### input.fasta
+### input.fasta
 
-    >seq1
-    ATGAAACCCGGG
-    >seq2
-    ATGAAACCCGGG
-    >seq3
-    ATGAAACCCGGG
-    >seq4
-    ---AAA---GGG
+```fasta
+>seq1
+ATGAAACCCGGG
+>seq2
+ATGAAACCCGGG
+>seq3
+ATGAAACCCGGG
+>seq4
+---AAA---GGG
+```
 
-#### output.fasta
+### output.fasta
 
-    >seq1
-    ATGAAACCCGGG
-    >seq2
-    ATGAAACCCGGG
-    >seq3
-    ATGAAACCCGGG
+```fasta
+>seq1
+ATGAAACCCGGG
+>seq2
+ATGAAACCCGGG
+>seq3
+ATGAAACCCGGG
+```
 
-### Key options
+## Key options
 
 - `--mode auto|exact|greedy`: Solver mode. `auto` uses exact search for small inputs and greedy search for larger inputs.
 - `--max_exact_sequences INT`: Maximum number of sequences allowed in exact mode (default: `16`).
-- `--missing_char STR`: Characters treated as missing within a codon (default: `-?.`).
+- `--missing_chars STR`: Characters treated as missing within a codon (default: `-?.`).
+- `--keep_seq_name_regex REGEX [REGEX ...]`: Never remove matching sequence IDs.
+- `--max_removed INT`: Maximum number of sequences that may be removed.
+- `--report PATH`: Optional JSON or TSV optimization report.
 
-### Notes
+## TSV report format
+
+TSV reports use schema version 2 and begin with `schema_version` and `section`.
+`summary` rows contain run-level metrics; `step` rows describe the initial state
+and each removal step. List-valued `removed_ids` cells are JSON arrays.
+
+## Notes
 
 - Input sequences should already be aligned (equal sequence lengths).
 - Input sequence lengths should be multiples of three.

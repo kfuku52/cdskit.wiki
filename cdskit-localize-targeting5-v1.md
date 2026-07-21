@@ -3,7 +3,7 @@
 `targeting5-v1` is the pretrained model used by:
 
 ```bash
-cdskit localize --seqfile proteins.faa --seqtype protein --model targeting5 --report localize.tsv
+cdskit localize --seq_file proteins.faa --seq_type protein --model targeting5 --report localize.tsv
 ```
 
 It predicts the TargetP-compatible five-class targeting-peptide labels:
@@ -20,7 +20,7 @@ The model file is `cdskit-localize-targeting5-v1.pt`. When it is not already
 cached, `cdskit localize --model targeting5` downloads it from the cdskit
 GitHub Release and verifies its SHA-256 checksum before loading it.
 
-### Dependencies
+## Dependencies
 
 The pretrained model runs on CPU, but it uses optional ML dependencies at
 runtime:
@@ -30,12 +30,12 @@ runtime:
 
 Install cdskit with the `ml` extra, or install these packages separately.
 
-### Model cache
+## Model cache
 
 Downloaded models are cached under `$CDSKIT_MODEL_DIR` when set. Otherwise,
 cdskit uses the standard user cache directory.
 
-### Training data
+## Training data
 
 TargetP-2.0 and the cdskit `targeting5-v1` model use the same five target
 labels, but they do not use identical training recipes. cdskit does not use
@@ -49,7 +49,7 @@ TargetP executable code, trained weights, or fitted parameters.
 | mTP/noTP specialist train | 16,000 | mTP 8,000; noTP 8,000 | trains the binary mTP/noTP specialist |
 | mTP/noTP specialist validation | 2,000 | mTP 1,000; noTP 1,000 | selects the specialist threshold, currently 0.41 |
 
-### Model structure
+## Model structure
 
 | Component | cdskit targeting5-v1 |
 | --- | --- |
@@ -60,7 +60,7 @@ TargetP executable code, trained weights, or fitted parameters.
 | Specialist | scikit-learn HGB mTP/noTP specialist |
 | Inference device | CPU |
 
-### Performance snapshot
+## Performance snapshot
 
 These values are published-model checks, not an official TargetP-2.0 server
 rerun.
@@ -74,7 +74,7 @@ rerun.
 The model is TargetP-2.0-class for this five-class targeting-peptide task. It
 should not be treated as a general DeepLoc replacement.
 
-### Sources
+## Sources
 
 - [TargetP-2.0 data page](https://services.healthtech.dtu.dk/services/TargetP-2.0/3-Data.php)
 - [TargetP-2.0 source repository](https://github.com/JJAlmagro/TargetP-2.0)

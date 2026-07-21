@@ -1,13 +1,16 @@
-`cdskit printseq` prints a subset of sequences with a regex.
+# cdskit printseq
 
-### Example
+`cdskit printseq` writes records whose sequence IDs fully match a regular
+expression to standard output.
 
-#### Command
+## Example
+
+### Command
 ```
-cdskit printseq -s input.fasta -n seq_[AG] -o output.fasta
+cdskit printseq --seq_file input.fasta --seq_name_regex 'seq_[AG]' > output.fasta
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >seq_A
 AAAAAAAAAAAA
@@ -19,10 +22,18 @@ GGGGGGGGGGGG
 CCCCCCCCCCCC
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >seq_A
 AAAAAAAAAAAA
 >seq_G
 GGGGGGGGGGGG
 ```
+
+## Notes
+
+- Matching uses the complete record ID. For substring matching, include `.*`
+  explicitly, for example `--seq_name_regex '.*kinase.*'`.
+- `--show_seq_name no` writes sequence strings without FASTA header lines.
+- This command has no `--out_file` option; redirect standard output as shown
+  above when a file is required.

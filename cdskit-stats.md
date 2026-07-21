@@ -1,28 +1,34 @@
-`cdskit stats` prints sequence statistics.
+# cdskit stats
 
-### Examples
+`cdskit stats` prints aggregate nucleotide-sequence statistics to standard
+output.
 
-#### Command
-```
-cdskit stats --seqfile input.fasta
-```
+## Examples
 
-#### input.fasta
+### Command
 ```
->scaffold_1
-GTCTTGTCCgggcagtcccttggcctcagtgattatgtggtagatgaagc
-gggttgtacgttccaatagtgggtatcagagtttttgttatccccttctc
-ttgaccagaatatttcaggaccttggagtccctttgcatagagccgaatc
-tagaatttcaggcagctctaatgttgtgactgcatcttcgctctataatt
-tcaatttggtcaaggttaa...
+cdskit stats --seq_file input.fasta
 ```
 
-#### stdout
+### input.fasta
+```
+>seq1
+ACGTacgtNN--
+>seq2
+GGCC
+```
+
+### stdout
 ```
 Number of sequences: 2
-Total length: 62,067,787
-Total softmasked length: 38,082,422
-Total N length: 0
-Total gap (-) length: 0
-GC content: 57.8%
+Total length: 16
+Total softmasked length: 4
+Total N length: 2
+Total gap (-) length: 2
+GC content: 50.0%
 ```
+
+Lowercase characters are counted as soft-masked. `N` and `-` counts are
+case-insensitive for `N`; GC percentage uses total sequence length as its
+denominator, including ambiguous bases and gaps. Redirect standard output if
+the summary should be saved to a file.

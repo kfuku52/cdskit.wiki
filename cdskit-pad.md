@@ -1,13 +1,18 @@
-`cdskit pad` makes nucleotide sequences in-frame by head and tail paddings.
+# cdskit pad
 
-### Example
+`cdskit pad` adds characters at the 5' and/or 3' end of nucleotide sequences
+to restore a length divisible by three. When more than one placement is
+possible, it chooses the placement with the fewest internal stop codons under
+the selected genetic code.
 
-#### Command
+## Example
+
+### Command
 ```
-cdskit pad --seqfile input.fasta --outfile output.fasta
+cdskit pad --seq_file input.fasta --out_file output.fasta
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >miss_1nt_5prime
 TGCTAAGCGGTAATCTAAGCGGTAATTGA
@@ -25,7 +30,7 @@ GCTAAGCGGTAATCTAAGCGGTAATT
 ATGCTAAGCGGTAATCTAAGCGGTAATTGA
 ```
 
-##### output.fasta
+### output.fasta
 ```
 >miss_1nt_5prime
 NTGCTAAGCGGTAATCTAAGCGGTAATTGA
@@ -42,3 +47,13 @@ NNGCTAAGCGGTAATCTAAGCGGTAATTNN
 >complete
 ATGCTAAGCGGTAATCTAAGCGGTAATTGA
 ```
+
+## Key options
+
+- `--pad_char CHAR` sets the padding character (`N` by default).
+- `--codon_table INT` selects the genetic code used to count internal stops.
+- `--drop_pseudo yes` omits sequences that still contain internal stop codons
+  after the best padding is chosen. The default is `no`.
+
+The command writes the selected head/tail padding and stop counts to standard
+error for records that require evaluation.

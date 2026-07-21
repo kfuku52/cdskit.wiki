@@ -1,13 +1,15 @@
+# cdskit intersection
+
 `cdskit intersection` drops non-overlapping sequence labels between two sequences files or between a sequence file and a gff file.
 
-### Example 1: Sequence vs sequence intersection
+## Example 1: Sequence vs sequence intersection
 
-#### Command
+### Command
 ```
-cdskit intersection --seqfile input1.fasta --seqfile2 input2.fasta --outfile output1.fasta --outfile2 output2.fasta
+cdskit intersection --seq_file input1.fasta --seq_file_2 input2.fasta --out_file output1.fasta --out_file_2 output2.fasta
 ```
 
-#### input1.fasta
+### input1.fasta
 ```
 >seq1
 AAAAAAAAAA
@@ -19,7 +21,7 @@ GGGGGGGGGG
 CCCCCCCCCC
 ```
 
-#### input2.fasta
+### input2.fasta
 ```
 >seq3
 GGGGGGGGGGCCCCCCCCCC
@@ -31,7 +33,7 @@ ATATATATATAGAGAGAGAG
 AGAGAGAGAGGGGGGGGGGG
 ```
 
-#### output1.fasta
+### output1.fasta
 ```
 >seq3
 GGGGGGGGGG
@@ -39,7 +41,7 @@ GGGGGGGGGG
 CCCCCCCCCC
 ```
 
-#### output2.fasta
+### output2.fasta
 ```
 >seq3
 GGGGGGGGGGCCCCCCCCCC
@@ -48,14 +50,14 @@ CCCCCCCCCCATATATATAT
 ```
 
 
-### Example 2: Sequence vs gff intersection
+## Example 2: Sequence vs gff intersection
 
-#### Command
+### Command
 ```
-cdskit intersection --seqfile input.fasta --ingff input.gff --outfile output.fasta --outgff output.gff
+cdskit intersection --seq_file input.fasta --in_gff input.gff --out_file output.fasta --out_gff output.gff
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >seq1
 AAAAAAAAAA
@@ -67,7 +69,7 @@ GGGGGGGGGG
 CCCCCCCCCC
 ```
 
-#### input.gff
+### input.gff
 ```
 seq1	cdskit	gene	1	10	.	+	.	ID=gene1;Name=gene1
 seq1	cdskit	mRNA	1	10	.	+	.	ID=gene1-mRNA1;Parent=gene1;Name=gene1-mRNA1
@@ -95,7 +97,7 @@ seq6	cdskit	CDS	1	3	.	+	0	ID=gene6-mRNA1-cds1;Parent=gene6-mRNA1
 seq6	cdskit	CDS	5	10	.	+	2	ID=gene6-mRNA1-cds2;Parent=gene6-mRNA1
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >seq1
 AAAAAAAAAA
@@ -103,7 +105,7 @@ AAAAAAAAAA
 TTTTTTTTTT
 ```
 
-#### output.gff
+### output.gff
 ```
 seq1	cdskit	gene	1	10	.	+	.	ID=gene1;Name=gene1
 seq1	cdskit	mRNA	1	10	.	+	.	ID=gene1-mRNA1;Parent=gene1;Name=gene1-mRNA1

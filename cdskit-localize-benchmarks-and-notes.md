@@ -26,17 +26,17 @@ stop codons.
 
 ```
 cdskit localize \
-  --seqfile cds.fasta \
+  --seq_file cds.fasta \
   --model localize_model.json \
   --report localize.tsv
 ```
 
-Protein input can be used with `--seqtype protein`.
+Protein input can be used with `--seq_type protein`.
 
 ```
 cdskit localize \
-  --seqfile proteins.faa \
-  --seqtype protein \
+  --seq_file proteins.faa \
+  --seq_type protein \
   --model localize_model.json \
   --report localize.tsv
 ```
@@ -45,7 +45,7 @@ cdskit localize \
 
 The helper module can download and prepare the public DeepLoc 2.1 datasets, run
 cross-validation, write comparison reports, and export models that are directly
-usable by `cdskit localize --seqtype protein`.
+usable by `cdskit localize --seq_type protein`.
 
 ```
 python -m cdskit.deeploc_benchmark \
@@ -178,8 +178,8 @@ The typical user-facing command is:
 
 ```
 cdskit localize \
-  --seqfile proteins.faa \
-  --seqtype protein \
+  --seq_file proteins.faa \
+  --seq_type protein \
   --model targeting5 \
   --report localize.tsv
 ```
@@ -332,7 +332,7 @@ selection.
 The command used for the feature/ESM run was:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_feature_ensemble \
+python -m cdskit.targetp_feature_ensemble \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --reuse_oof_cache no \
   --feature_oof_npz data/localize_bench/targetp2_oof_feature_ensemble_formal_et300.npz \
@@ -349,7 +349,7 @@ PYTHONPATH=. python -m cdskit.targetp_feature_ensemble \
 The one-vs-rest CPU feature run can be regenerated with:
 
 ```
-PYTHONPATH=. python scripts/targetp_feature_ensemble_eval.py \
+scripts/targetp_feature_ensemble_eval.py \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --reuse_oof_cache no \
   --feature_oof_npz data/localize_bench/targetp2_oof_feature_binary_et600_leaf2_formal.npz \
@@ -370,7 +370,7 @@ specialist thresholds are selected on each training-fold complement using
 `macro_f1`, not on the held-out fold:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_blend \
+python -m cdskit.targetp_blend \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --reuse_oof_cache yes \
   --organism_gate yes \
@@ -386,7 +386,7 @@ PYTHONPATH=. python -m cdskit.targetp_blend \
 The fair RF stack can be regenerated with:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_stack \
+python -m cdskit.targetp_stack \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --base_oof_npzs data/localize_bench/targetp2_oof_feature_binary_et600_leaf2_formal.npz,data/localize_bench/targetp2_oof_esm_formal_mps_b128.npz,data/localize_bench/targetp2_oof_feature_ensemble_formal_et300.npz,data/localize_bench/targetp2_oof_bilstm_formal_mps_b2048.npz \
   --stack_oof_npz data/localize_bench/targetp2_oof_stack_rf100_orgsplit_ltp_signal_rs123_leaf2subsample_nogate.npz \
@@ -432,7 +432,7 @@ The composed all-outer Torch OOF can be regenerated from the per-outer nested
 OOF caches with:
 
 ```
-PYTHONPATH=. python scripts/targetp_torch_compose_oof.py \
+scripts/targetp_torch_compose_oof.py \
   --base_oof_npz data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_pair_seed100_valthrnorm.npz \
   --replacement_oof_npzs data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_outer0_inner4_seed100_valthr.npz,data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_outer1_inner4_seed100_valthr.npz,data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_outer2_inner4_seed100_valthr.npz,data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_outer3_inner4_seed100_valthr.npz,data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_outer4_inner4_seed100_valthr.npz \
   --source val_threshold \
@@ -443,7 +443,7 @@ PYTHONPATH=. python scripts/targetp_torch_compose_oof.py \
 Then run the post-blend stack with:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_stack \
+python -m cdskit.targetp_stack \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --base_oof_npzs data/localize_bench/targetp2_oof_feature_binary_et600_leaf2_formal.npz,data/localize_bench/targetp2_oof_esm_formal_mps_b128.npz,data/localize_bench/targetp2_oof_feature_ensemble_formal_et300.npz,data/localize_bench/targetp2_oof_bilstm_formal_mps_b2048.npz \
   --stack_oof_npz data/localize_bench/targetp2_oof_stack_rf100_orgsplit_postblend_h256_seed100_allouter_inner4.npz \
@@ -478,7 +478,7 @@ The strict external weak-label OOF used by the 3-way best can be regenerated
 with:
 
 ```
-PYTHONPATH=. python scripts/targetp_external_feature_oof.py \
+scripts/targetp_external_feature_oof.py \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --uniprot_tsv data/localize_bench/eukaryota_full_with_lineage.tsv \
   --deeploc_dir data/localize_bench/deeploc21 \
@@ -499,7 +499,7 @@ PYTHONPATH=. python scripts/targetp_external_feature_oof.py \
 Then run the 3-way foldwise source blend:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_stack \
+python -m cdskit.targetp_stack \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --base_oof_npzs data/localize_bench/targetp2_oof_feature_binary_et600_leaf2_formal.npz,data/localize_bench/targetp2_oof_esm_formal_mps_b128.npz,data/localize_bench/targetp2_oof_feature_ensemble_formal_et300.npz,data/localize_bench/targetp2_oof_bilstm_formal_mps_b2048.npz \
   --stack_oof_npz data/localize_bench/targetp2_oof_stack_rf100_orgsplit_3way_extaug_w0p25_h256_seed100_allouter_inner4.npz \
@@ -530,7 +530,7 @@ It can also be supplied separately through `--extra_uniprot_tsvs`; in the local
 snapshot the premerged file produced the best held-out blend.
 
 ```
-PYTHONPATH=. python scripts/targetp_external_feature_oof.py \
+scripts/targetp_external_feature_oof.py \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --uniprot_tsv data/localize_bench/eukaryota_full_with_lineage_plus_thylakoid_lumen_20260530.tsv \
   --deeploc_dir data/localize_bench/deeploc21 \
@@ -551,7 +551,7 @@ PYTHONPATH=. python scripts/targetp_external_feature_oof.py \
 Then run the 4-way foldwise source blend:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_stack \
+python -m cdskit.targetp_stack \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --base_oof_npzs data/localize_bench/targetp2_oof_feature_binary_et600_leaf2_formal.npz,data/localize_bench/targetp2_oof_esm_formal_mps_b128.npz,data/localize_bench/targetp2_oof_feature_ensemble_formal_et300.npz,data/localize_bench/targetp2_oof_bilstm_formal_mps_b2048.npz \
   --stack_oof_npz data/localize_bench/targetp2_oof_stack_rf100_orgsplit_4way_extaug_strict_thylum_sl0057_w0p05_h256_seed100_allouter_inner4.npz \
@@ -593,7 +593,7 @@ source. Each held-out fold's source weights and class thresholds are selected
 only on the other folds:
 
 ```
-PYTHONPATH=. python -m cdskit.targetp_stack \
+python -m cdskit.targetp_stack \
   --training_tsv data/localize_bench/targetp2_benchmark.tsv \
   --base_oof_npzs data/localize_bench/targetp2_oof_stack_rf100_orgsplit_4way_extaug_strict_thylum_sl0057_w0p05_h256_seed100_allouter_inner4.npz,data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h256_e12_balbatch_typeonly_allouter_inner4_seed100_valthrnorm.npz,data/localize_bench/targetp2_oof_feature_extaug_strict_et200_w0p25.npz \
   --stack_oof_npz data/localize_bench/targetp2_oof_meta_rf300_leaf2_stack_torch_ext_repro_sp.npz \
@@ -748,7 +748,7 @@ dropping the hidden state/output. Older short-lived `targetp_tf_cell`
 checkpoints written with PyTorch's `nn.LSTMCell` are converted on load. TargetP
 torch training now
 writes resumable per-model checkpoints to `--model_dir`; rerunning the same
-command with a larger `--epochs` and `--reuse_cache yes` continues an incomplete
+command with a larger `--epochs` and `--reuse_oof_cache yes` continues an incomplete
 or shorter completed checkpoint instead of starting from scratch. New
 checkpoints include a `latest_epoch` marker so resume only restores optimizer
 state when it matches the latest weights; legacy completed checkpoints without
@@ -820,13 +820,13 @@ the h64 probe, but still not strong enough to close the TargetP gap.
 The h128 one-model-per-fold probe can be reproduced or continued with:
 
 ```
-PYTHONPATH=. python -u scripts/targetp_torch_eval.py \
+python -u scripts/targetp_torch_eval.py \
   --targetp_npz data/targetp_raw/targetp_data.npz \
   --model_dir data/localize_bench/targetp2_torch_torchlstm_h128_e12_balbatch_typeonly_pair_models \
   --out_npz data/localize_bench/targetp2_oof_targetp_torch_torchlstm_h128_e12_balbatch_typeonly_pair_valthr.npz \
   --out_json data/localize_bench/targetp2_torch_torchlstm_h128_e12_balbatch_typeonly_pair_valthr_eval.json \
   --fold_pairs 0:1,1:2,2:3,3:4,4:0 \
-  --reuse_cache yes \
+  --reuse_oof_cache yes \
   --device mps \
   --epochs 12 \
   --batch_size 128 \
@@ -903,7 +903,7 @@ External evaluation datasets:
 ```
 python -m cdskit.targetp_external_eval \
   --model data/localize_bench/targetp2_blend_runtime_specialist_cached_e15.pt \
-  --targetp_tsv data/localize_bench/targetp2_benchmark.tsv \
+  --targetp_reference_tsv data/localize_bench/targetp2_benchmark.tsv \
   --deeploc_dir data/localize_bench/deeploc21 \
   --uniprot_tsv data/localize_bench/eukaryota_full_with_lineage.tsv \
   --out_dir data/localize_bench/targetp_external_eval_cached_e15 \
@@ -997,7 +997,7 @@ regeneration can resume from already completed folds.
 The completed MPS formal export command was:
 
 ```
-PYTHONPATH=. TOKENIZERS_PARALLELISM=false \
+TOKENIZERS_PARALLELISM=false \
 PYTORCH_ENABLE_MPS_FALLBACK=1 \
 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 \
 python -m cdskit.targetp_blend \

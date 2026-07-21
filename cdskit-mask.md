@@ -1,13 +1,17 @@
-`cdskit mask` masks ambiguous and/or stop codons.
+# cdskit mask
 
-### Example
+`cdskit mask` replaces ambiguous codons, stop codons, and partial-gap codons
+with a repeated mask character while preserving the reading frame. Complete
+gap codons (`---`) remain gaps.
 
-#### Command
+## Example
+
+### Command
 ```
-cdskit mask --seqfile input.fasta --outfile output.fasta
+cdskit mask --seq_file input.fasta --out_file output.fasta
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >stop
 ---ATGTAAATTATGTTGAAG---
@@ -19,7 +23,7 @@ cdskit mask --seqfile input.fasta --outfile output.fasta
 ---ATGTAAATT--GTTGANG---
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >stop
 ---ATGNNNATTATGTTGAAG---
@@ -30,3 +34,16 @@ cdskit mask --seqfile input.fasta --outfile output.fasta
 >all
 ---ATGNNNATTNNNTTGNNN---
 ```
+
+## Key options
+
+- `--mask_char CHAR` sets the replacement character (`N` by default); it is
+  repeated three times for each masked codon.
+- `--ambiguous_codon yes|no` controls masking of codons that cannot be
+  resolved under the selected genetic code (`yes` by default).
+- `--stop_codon yes|no` controls stop-codon masking (`yes` by default).
+- `--codon_table INT` selects the genetic code.
+
+Input must be nucleotide data with every sequence length divisible by three.
+Partial-gap codons such as `AT-` are masked even when both optional masking
+switches are set to `no`.

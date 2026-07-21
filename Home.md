@@ -1,6 +1,21 @@
+# cdskit wiki
+
+cdskit is a command-line toolkit for frame-aware processing, validation,
+visualization, and localization analysis of protein-coding sequences.
+
 ## Setting up
 
 - [Installation and dependencies](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies)
+
+After installation, run `cdskit --help` for the command list and
+`cdskit COMMAND --help` for current options and defaults.
+
+Long options use `snake_case`. Older compact spellings are accepted for
+backward compatibility but print a deprecation warning. TSV files are UTF-8,
+tab-delimited, rectangular, and LF-terminated. Multi-section reports contain
+`schema_version` and `section` columns. See the
+[0.24 migration guide](https://github.com/kfuku52/cdskit/blob/master/MIGRATION.md)
+for old-to-new mappings.
 
 ## CDSKIT commands
 

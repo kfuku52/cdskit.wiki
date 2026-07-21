@@ -1,20 +1,22 @@
+# cdskit backtrim
+
 `cdskit backtrim` back-translates a trimmed protein alignment.
 
 ![](https://github.com/kfuku52/cdskit/blob/master/img/backtrim.svg)
 
-### Example 
+## Example
 In this example, CDSKIT is combined with [SeqKit](https://github.com/shenwei356/seqkit) and [ClipKIT](https://github.com/JLSteenwyk/ClipKIT) to generate a trimmed codon alignment.
 
-#### command
+### Command
 ```
 seqkit translate untrimmed_codon.fasta > untrimmed_aa.fasta
 
 clipkit untrimmed_aa.fasta -o trimmed_aa.fasta
 
-cdskit backtrim --seqfile untrimmed_codon.fasta --trimmed_aa_aln trimmed_aa.fasta --outfile trimmed_codon.fasta
+cdskit backtrim --seq_file untrimmed_codon.fasta --trimmed_aa_aln trimmed_aa.fasta --out_file trimmed_codon.fasta
 ```
 
-#### untrimmed_codon.fasta
+### untrimmed_codon.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 ATGAACCCAGCCGCTCAACTGCTGCGCATGCGCAGCGCT
@@ -56,7 +58,7 @@ ATGAACCCAGCCGCTCAACTGCTGCGCATGCGCAGCGCT
 ------------------ATGACTTCAAAGCTACTGCCC
 ```
 
-#### untrimmed_aa.fasta
+### untrimmed_aa.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 MNPAAQLLRMRSA
@@ -98,7 +100,7 @@ MNPAAQLLRMRSA
 ------MTSKLLP
 ```
 
-#### trimmed_aa.fasta
+### trimmed_aa.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 LLRMRSA
@@ -140,7 +142,7 @@ LLRMRSA
 MTSKLLP
 ```
 
-#### trimmed_codon.fasta
+### trimmed_codon.fasta
 ```
 >Drosophila_melanogaster_AE014298.5_cds_AAF48408.2_3478
 CTGCTGCGCATGCGCAGCGCT

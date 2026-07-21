@@ -1,13 +1,16 @@
-`cdskit rmseq` removes a subset of sequences by using a sequence name regex and by detecting problematic sequence characters.
+# cdskit rmseq
 
-### Example
+`cdskit rmseq` removes records whose IDs fully match a regular expression or
+whose sequences contain too many configured problematic characters.
 
-#### Command
+## Example
+
+### Command
 ```
-cdskit rmseq -s input.fasta --seqname "Arabidopsis_thaliana.*" --problematic_percent 50 -o output.fasta
+cdskit rmseq --seq_file input.fasta --seq_name_regex "Arabidopsis_thaliana.*" --problematic_percent 50 --out_file output.fasta
 ```
 
-#### input.fasta
+### input.fasta
 ```
 >Aquilegia_coerulea_1
 AGAGTTCAATATGCTTTGAGTCGAATTCGTAACAATGCTAGAAATCTTCTTACTCTTGAT
@@ -27,7 +30,7 @@ AGAGTTCAATATACACTTAGCAGAATCCGTAATGCTGCAAGAGAACTCTTAACTCTTGAT
 AGAGTGCAGTACTCTCTTAGCCGTATCCGTAATGCTGCTAGAGATCTTTTGACTCTTGAT
 ```
 
-#### output.fasta
+### output.fasta
 ```
 >Aquilegia_coerulea_1
 AGAGTTCAATATGCTTTGAGTCGAATTCGTAACAATGCTAGAAATCTTCTTACTCTTGAT
@@ -39,4 +42,16 @@ AGAGTTCAATATGCTTTAAGTCGAATTCGTAACAATGCAAGAAATCTTCTTACACTTGAT
 AGGGTTCAATACGTTCTGAGCCGTATCCGTAATGCTGCAAGGCATCTTCTTACCCTGGAT
 ```
 
+## Key options
 
+- `--seq_name_regex REGEX` removes complete-ID matches. Add `.*` around a
+  substring when needed.
+- `--problematic_chars CHARS` defines characters counted by
+  `--problematic_percent`; the default is `NX-?` and matching is
+  case-insensitive.
+- `--problematic_percent FLOAT` removes a record when the configured
+  characters occupy at least that percentage of its sequence. `0` disables
+  this rule.
+
+The ID and problematic-character rules are combined with OR: satisfying either
+rule removes the record.
