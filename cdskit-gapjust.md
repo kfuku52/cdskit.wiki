@@ -30,16 +30,19 @@ cdskit gapjust \
   --gap_len 100
 ```
 
-FASTA record IDs and GFF `seqid` values must match. Coordinates strictly after
-an edited gap are shifted by the inserted or removed length; feature phase is
-not recalculated.
+FASTA record IDs and GFF `seqid` values must match. Coordinates after an edited
+gap shift by the inserted or removed length. Coordinates in a retained gap
+segment keep their relative position; those removed by shortening are clamped
+to the retained gap's end (or the preceding coordinate, at least 1, when the
+gap is deleted). Feature phase is not recalculated.
 
 ## Key options
 
 - `--gap_len INT`: Target length for adjusted `N` runs; default `100`.
 - `--gap_just_min INT`: Do not extend gaps shorter than this value.
 - `--gap_just_max INT`: Do not shorten gaps longer than this value.
-- `--threads INT`: Worker threads; `0` uses all detected CPUs.
+- `--threads INT`: Requested workers; `0` detects CPUs up to the safety limit
+  (64 by default). Small workloads can run serially.
 
 The input must be DNA. A summary of the number and original sizes of edited
 gaps is written to standard error.

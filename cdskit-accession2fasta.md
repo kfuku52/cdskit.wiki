@@ -12,6 +12,8 @@ E-utilities. Put one accession on each line of the input text file.
 - `--extract_cds yes|no` extracts the first CDS feature from each record
   (`yes` by default). Records without a CDS are reported and omitted. Use `no`
   to retain whole GenBank record sequences.
+- Joined CDS locations and reverse-strand orientation are honored; only the
+  first CDS is exported, not every CDS in a genomic record.
 - `--seq_name_format STR` selects underscore-separated metadata fields for
   output IDs. Use `--list_seq_name_keys yes` to inspect available fields.
 - `--out_file -` writes FASTA to standard output; this is the default.

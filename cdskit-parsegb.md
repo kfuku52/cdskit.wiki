@@ -15,6 +15,11 @@ to FASTA and constructs sequence IDs from record metadata.
   to standard error before conversion.
 - `--in_seq_format` must be `genbank` or `gb`; `genbank` is the default.
 
+CDS extraction follows joined locations and reverse-strand orientation. If
+writing GenBank with `--out_seq_format genbank`, the retained CDS location and
+translation exceptions are rebased to the extracted sequence. Other genomic
+features and reference locations are not carried over with stale coordinates.
+
 ## Example
 
 ### Command
@@ -58,7 +63,7 @@ REFERENCE   3  (bases 1 to 906)
 COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
             NCBI review. The reference sequence was derived from M26245.1.
             On Jan 16, 2007 this sequence version replaced XM_001249625.1.
-            
+
             ##Evidence-Data-START##
             Transcript exon combination :: M26245.1, CK975923.1 [ECO:0000332]
             RNAseq introns              :: single sample supports all introns
@@ -115,7 +120,7 @@ FEATURES             Location/Qualifiers
                      /gene="LYZ1"
                      /gene_synonym="LYSOZYME; LYZ"
                      /inference="alignment:Splign:2.1.0"
-ORIGIN      
+ORIGIN
         1 gacatttgac ttctcagtca acatgaaggc tctcattatt ctggggtttc tcttcctttc
        61 tgttgctgtc cagggcaagg tctttgagag atgtgagctt gccagaactc tgaagaaact
       121 tggactggat ggctataagg gagtcagtct ggcaaactgg ctgtgtttga ccaaatggga
@@ -147,7 +152,7 @@ SOURCE      Capra hircus (goat)
 COMMENT     PROVISIONAL REFSEQ: This record has not yet been subject to final
             NCBI review. The reference sequence was derived from GQ903681.1.
             On Oct 22, 2013 this sequence version replaced XM_005680194.1.
-            
+
             ##Evidence-Data-START##
             Transcript exon combination :: GQ889414.1, GQ903681.1 [ECO:0000332]
             RNAseq introns              :: single sample supports all introns
@@ -196,7 +201,7 @@ FEATURES             Location/Qualifiers
                      /gene="S-LZ"
                      /gene_synonym="lysozyme; LYZ; S-LYZ; TGTLyz"
                      /inference="alignment:Splign:2.0.8"
-ORIGIN      
+ORIGIN
         1 atgaaggctc tcattattct ggggcttctc ctcctttcgg tcgctgtcca aggcaaggtc
        61 tttgagagat gtgagcttgc cagaactctg aaaagatttg gaatggatgg ctttagggga
       121 atcagcctgg caaactggat gtgtttggcc agatgggaaa gcagttataa cacacaagct

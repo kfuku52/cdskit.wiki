@@ -26,7 +26,7 @@ ATGAAAAAAACCCCTGAATGA
 
 ## Multiple ORFs in one sequence
 
-For `seq1`, multiple complete ORFs exist in the same frame (`+`, frame 1).  
+For `seq1`, multiple complete ORFs exist in the same frame (`+`, frame 1).
 `cdskit longestorf` selects the longest one.
 
 ```text
@@ -45,7 +45,11 @@ Candidates are prioritized in the following order:
 
 ## Notes
 
+- `longestcds` is a deprecated alias with the same behavior; use `longestorf`
+  in new commands.
 - Input sequences do not need to be aligned.
 - Output sequence orientation follows the predicted coding strand.
 - Coordinates in output description (`start`, `end`) are reported on the original input strand coordinates (1-based), with strand indicated by `strand=+/-`.
 - Header annotation (`strand=... frame=... start=...`) is optional via `--annotate_seq_name yes|no` (default: `no`).
+- `aa_len` is `nt_len / 3`; for a complete candidate it includes the terminal
+  stop position. It is not the length of the protein after removing `*`.

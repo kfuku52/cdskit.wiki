@@ -34,6 +34,7 @@ may share a prefix.
 - `--clip_len INT`: Maximum ID length; `0` disables clipping.
 - `--unique yes|no`: Add suffixes to duplicate IDs; default `no`.
 - `--seq_type dna|protein|auto`: Expected input type; default `auto`.
-- `--threads INT`: Worker threads; `0` uses all detected CPUs.
+
+Label editing runs serially and has no `--threads` option.
 
 Counts of changed, clipped, and duplicate IDs are written to standard error.

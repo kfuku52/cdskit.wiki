@@ -10,6 +10,10 @@ The default output format is PDF. Use `--format pdf|svg|png`, or let `--out_file
 
 ## Examples
 
+The images are saved previews of an illustrative eight-sequence alignment,
+with custom figure dimensions. The commands below show the corresponding
+modes; your own `alignment.fasta` determines the plotted values and labels.
+
 ### Summary plot
 
 ```bash
@@ -33,10 +37,10 @@ This mode shows how each sequence behaves at each codon site and includes the ke
 ### MSA view
 
 ```bash
-cdskit plot --seq_file alignment.fasta --mode msa --out_file alignment-view.pdf --wrap 60
+cdskit plot --seq_file alignment.fasta --mode msa --out_file alignment-view.pdf --wrap 90
 ```
 
-This mode draws the nucleotide alignment as codon-aware blocks. Each sequence row is split into amino-acid and codon panels, and the consensus plus AA-frequency logo are shown above the alignment. `--wrap` must be a multiple of three.
+This mode draws the nucleotide alignment as codon-aware blocks. Each sequence row is split into amino-acid and codon panels, and the consensus plus AA-frequency logo are shown above the alignment. `--wrap` must be a multiple of three; the preview uses `90`, while the default is `60`.
 
 ![cdskit plot msa](images/cdskit-plot-msa.png)
 

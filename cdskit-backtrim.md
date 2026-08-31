@@ -2,7 +2,7 @@
 
 `cdskit backtrim` back-translates a trimmed protein alignment.
 
-![](https://github.com/kfuku52/cdskit/blob/master/img/backtrim.svg)
+![Backtrimming workflow](https://raw.githubusercontent.com/kfuku52/cdskit/master/img/backtrim.svg)
 
 ## Example
 In this example, CDSKIT is combined with [SeqKit](https://github.com/shenwei356/seqkit) and [ClipKIT](https://github.com/JLSteenwyk/ClipKIT) to generate a trimmed codon alignment.

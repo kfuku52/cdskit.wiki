@@ -22,7 +22,7 @@ cdskit validate --seq_file alignment.fasta --codon_table 1 --report validate.jso
 ## Key options
 
 - `--codon_table INT`: NCBI codon table ID used for internal stop checks.
-- `--report PATH`: Optional output report path (`.json` or tab-separated text).  
+- `--report PATH`: Optional output report path (`.json` or tab-separated text).
   No report file is produced unless this option is specified.
 
 ## TSV report format

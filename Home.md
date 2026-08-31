@@ -11,11 +11,21 @@ After installation, run `cdskit --help` for the command list and
 `cdskit COMMAND --help` for current options and defaults.
 
 Long options use `snake_case`. Older compact spellings are accepted for
-backward compatibility but print a deprecation warning. TSV files are UTF-8,
+backward compatibility but print a deprecation warning. Structured TSV reports are UTF-8,
 tab-delimited, rectangular, and LF-terminated. Multi-section reports contain
 `schema_version` and `section` columns. See the
 [0.24 migration guide](https://github.com/kfuku52/cdskit/blob/master/MIGRATION.md)
 for old-to-new mappings.
+
+`codonstats --mode both` is an exception: it prints two separately headed
+tables. Use `--mode summary` or `--mode usage` for a single TSV table.
+`longestcds` is a deprecated alias of `longestorf`.
+
+This wiki describes the current `master` source; packaged releases can lag
+behind it. Check `cdskit --version` when comparing installed behavior. Page
+sources and images are also maintained in the repository's
+[`wiki/` directory](https://github.com/kfuku52/cdskit/tree/master/wiki);
+see [documentation maintenance](https://github.com/kfuku52/cdskit/blob/master/docs/documentation.md).
 
 ## CDSKIT commands
 

@@ -28,12 +28,20 @@ runtime:
 - `torch`
 - `scikit-learn`
 
-Install cdskit with the `ml` extra, or install these packages separately.
+The embedded sklearn estimators were serialized with scikit-learn 1.5.2.
+Use the [dedicated runtime setup](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies#pretrained-targeting5-runtime);
+an unconstrained install of the latest `ml` extra is not sufficient for these
+legacy artifacts. The alias verifies the release checksum before enabling
+legacy pickle loading.
 
 ## Model cache
 
-Downloaded models are cached under `$CDSKIT_MODEL_DIR` when set. Otherwise,
-cdskit uses the standard user cache directory.
+The cache root is `$CDSKIT_MODEL_DIR`, else `$XDG_CACHE_HOME/cdskit/models`,
+else `~/.cache/cdskit/models`. This artifact is stored under
+`localize/targeting5-v1/v1/cdskit-localize-targeting5-v1.pt` within that root.
+Its SHA-256 is
+`ddaeab7093533a213ee58117b70ad0f45b0c126cf82c77df32e369eaff2beeb2`.
+See [offline and safety notes](https://github.com/kfuku52/cdskit/wiki/cdskit-localize#model-safety-and-offline-use).
 
 ## Training data
 
@@ -62,8 +70,10 @@ TargetP executable code, trained weights, or fitted parameters.
 
 ## Performance snapshot
 
-These values are published-model checks, not an official TargetP-2.0 server
-rerun.
+These are historical development results associated with the published model,
+not an official TargetP-2.0 server rerun or a new evaluation of the current
+CDSKIT version. The TargetP paper row and the CDSKIT holdouts use different
+datasets, class distributions, and evaluation protocols.
 
 | Model / evaluation | Rows | Macro F1 | Accuracy | noTP F1 | SP F1 | mTP F1 | cTP F1 | lTP F1 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -71,8 +81,11 @@ rerun.
 | cdskit targeting5-v1, seed2 strict external holdout | 1,801 | 0.891 | 0.895 | 0.773 | 0.921 | 0.851 | 0.950 | 0.957 |
 | cdskit targeting5-v1, fresh unused balanced holdout | 1,000 | 0.907 | 0.909 | 0.796 | 0.915 | 0.861 | 0.976 | 0.990 |
 
-The model is TargetP-2.0-class for this five-class targeting-peptide task. It
-should not be treated as a general DeepLoc replacement.
+These numbers do not establish equivalent accuracy to TargetP-2.0. That claim
+would require both predictors to be evaluated on the same independently held-out
+data with a compatible protocol. This model predicts targeting-peptide classes,
+not general DeepLoc localization labels; its original `p_peroxisome` head is a
+constant zero, not a trained peroxisome detector.
 
 ## Sources
 

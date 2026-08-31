@@ -9,8 +9,10 @@ model alias.
 ### Pretrained TargetP-compatible model
 
 The pretrained `targeting5` model predicts `noTP`, `SP`, `mTP`, `cTP`, and
-`lTP`. It runs on CPU, but requires the optional ML dependencies (`torch` and
-`scikit-learn`) at runtime.
+`lTP`. It runs on CPU. First follow the
+[pretrained runtime setup](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies#pretrained-targeting5-runtime):
+the existing release artifacts need scikit-learn 1.5.2 as well as torch, and
+do not load with every newer scikit-learn version.
 
 ```bash
 cdskit localize \
@@ -96,7 +98,10 @@ seq_mtp	mTP	0.0742	0.0099	0.9122	0.0007	0.0029	0.0	none
 - `--organism_group unknown|plant|non_plant`: Optional organism group used to constrain plant-only cTP/lTP predictions.
 - `--include_features yes|no`: Include internal feature values in the output report.
 - `--model_download yes|no`: Allow checksum-verified downloads for pretrained aliases. The default is `yes`; use `no` for offline-only operation.
-- `--threads INT`: Number of worker threads. `0` uses all detected CPUs.
+- `--threads INT`: Requested CPU workers/ML threads. `0` detects CPUs up to
+  the safety limit (64 by default); small workloads may run serially.
+- `--allow_unsafe_model yes|no`: Permit pickle loading for a trusted local
+  legacy model. The default is `no`; see the safety notes below.
 
 ## Output
 
@@ -110,12 +115,45 @@ models, the TSV report includes:
 - `perox_signal_type`
 
 Compatible multi-label models instead write `predicted_labels` and one
-probability column per model label.
+probability column per model label. `predicted_labels` is a semicolon-separated
+string in both TSV and JSON rows, not a JSON array.
 
 TSV output is UTF-8, tab-delimited, rectangular, and LF-terminated. JSON output
 contains the same row objects. `p_peroxisome` is a separate binary-head score;
 it does not replace `predicted_class`. `perox_signal_type` describes the
 detected PTS-like signal category when the loaded model provides that feature.
+The original `targeting5` artifact has a constant-zero peroxisome head; a zero
+there is not evidence that a protein is absent from peroxisomes. Use a model
+with a trained peroxisome head when that score is needed. Scores and thresholded
+classes should not be interpreted as calibrated biological confidence without
+an independent evaluation.
+
+## Model safety and offline use
+
+Local model files first use JSON or PyTorch's restricted `weights_only` loader.
+Some legacy and sklearn-containing `.pt` files need pickle deserialization,
+which can execute code. Use `--allow_unsafe_model yes` only for a file you trust;
+do not enable it merely to silence an error from an unknown model.
+
+Registered pretrained aliases are treated as trusted artifacts only after
+their SHA-256 is verified. They enable legacy loading internally, so you do
+not need to add the unsafe flag when using those aliases. An explicit local
+path to the same legacy file does not receive the alias's automatic trust.
+Checksums verify the registered bytes; they do not make arbitrary pickle files
+safe. See [runtime compatibility](https://github.com/kfuku52/cdskit/wiki/Installation-and-dependencies#pretrained-targeting5-runtime)
+for the existing release models.
+
+The cache root is `$CDSKIT_MODEL_DIR` when set, then
+`$XDG_CACHE_HOME/cdskit/models`, otherwise `~/.cache/cdskit/models`.
+Artifacts live below `localize/MODEL_NAME/v1/FILENAME` within that root. These
+paths follow the same rule on macOS and Windows, not the OS-specific native
+cache directory.
+
+`--model_download no` disables alias downloads and downloads by nested ESM
+predictors. `CDSKIT_OFFLINE=1` also disables those downloads. Copy or populate
+the cache before going offline; ESM encoders need their own Hugging Face cache
+or a local directory recorded with `--esm_model_local_dir` during training.
+Offline flags do not bypass checksum validation or make missing assets optional.
 
 ## Model aliases
 

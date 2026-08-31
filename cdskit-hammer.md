@@ -1,9 +1,11 @@
 # cdskit hammer
 
 `cdskit hammer` removes sparsely occupied codon columns from an aligned CDS.
-With an integer `--nail N`, a codon column is removed when no more than `N`
-sequences contain a non-missing codon there. Use `--nail all` to retain only
-columns with no missing codons in any sequence.
+With an integer `--nail N`, a codon column is retained when at least `N`
+sequences translate to a non-missing amino acid there. Translated `-`, `?`,
+`X`, and `*` do not count as occupied. Use `--nail all` to require occupancy
+in every sequence. This translation-based rule differs from the strict
+ACGT-only clean-codon rule used by `trimcodon`.
 
 ## Example
 
@@ -15,11 +17,11 @@ cdskit hammer --seq_file input.fasta --out_file output.fasta --nail 4
 ### input.fasta
 ```
 >seq1
----ATGTAAATTATGTTGAAG---TGATGA---
+---ATGTAAATTATGTTGAAG---TGATGA---------
 >seq2
----ATGTNAATTATGTTGAAG---TATTGA---
+---ATGTNAATTATGTTGAAG---TATTGA---------
 >seq3
----ATGTGAATTATGTTGAAG---TATTGA---
+---ATGTGAATTATGTTGAAG---TATTGA---------
 >seq4
 ---ATGTAAATT---TTGANG---TATTGATTTTCATCA
 >seq5
