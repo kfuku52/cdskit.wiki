@@ -1,5 +1,7 @@
 # cdskit localize-learn
 
+For observed labels, independent postprocessing CV and frozen external evaluation, see the [scientific validation contract](https://github.com/kfuku52/cdskit/blob/master/docs/localize-scientific-validation.md). Historical CV postprocessing tuning metrics are not independent pipeline accuracy.
+
 `cdskit localize-learn` trains a custom model for `cdskit localize` from a TSV
 table or from UniProt entries downloaded by query. It is useful when you have
 your own targeting/localization labels, or when you want to evaluate a training
@@ -259,3 +261,7 @@ cdskit localize \
 - [targeting5-v1 model details](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-targeting5-v1)
 - [experimental peroxisome head](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-peroxisome-head)
 - [localize benchmarks and development notes](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-benchmarks-and-notes)
+
+## Staged teacher/student learning
+
+Use `--stage teacher|predict|distill|evaluate|all` with `--config` and `--run_dir` for restartable multilabel experiments. See [the teacher/student guide](localize-teacher-student.md) for partition rules, GPU-to-CPU execution, provenance and model export.
