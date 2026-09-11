@@ -5,17 +5,22 @@ protein FASTA input. It can use a local model file or a published pretrained
 model alias.
 
 The default is `esm2-localization-v1`: a frozen ESM2 650M encoder plus a trained
-ten-label localization head. Its checkpoint is **not published yet**. Until
-release, pass a trained ESM2 localization checkpoint with `--model PATH`; omitting
-`--model` reports that the default model is unpublished. No weights are downloaded
-for this reserved alias. An explicit path or published alias overrides the default.
-ESM2 inference requires PyTorch, Transformers, and the ESM2 backbone weights.
+ten-label localization head. The checksum-verified checkpoint downloads on first
+use; ESM2 backbone weights are fetched separately at an immutable revision.
+An explicit model path or published alias overrides the default. Install the
+`ml` or `ml-cpu` extra for PyTorch and Transformers.
+
+The default checkpoint uses the baseline recipe: Light Attention, ordinary BCE
+loss, and epoch selection by validation BCE. Experimental improvement candidates
+are not adopted as the default; alternative losses, attention heads, and macro-AP
+epoch selection remain opt-in training options. See the
+[model card](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-esm2-localization-v1) for evaluation and offline use.
 
 ## Choose a model
 
 | Model | Prediction task | Runtime |
 | --- | --- | --- |
-| `esm2-localization-v1` (default) | Ten subcellular locations, multiple labels per protein | ESM2 650M + trained head; PyTorch and Transformers; checkpoint not yet published |
+| `esm2-localization-v1` (default) | Ten subcellular locations, multiple labels per protein | ESM2 650M + baseline Light Attention head; PyTorch and Transformers; automatic download |
 | [Integrated v1](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-multilabel-integrated-v1) | Ten subcellular locations, multiple labels per protein | CDSKIT >=0.29.0 and PyTorch; downloaded file path |
 | `targeting5` | Five targeting-peptide classes, one class per protein | PyTorch and scikit-learn 1.5.2; registered alias |
 | `targeting5-perox-deeploc21-et-v1` | Five targeting-peptide classes plus a peroxisome score | Same legacy runtime; experimental alias |
@@ -127,11 +132,11 @@ seq_mtp	mTP	0.0742	0.0099	0.9122	0.0007	0.0029	0.0	none
 
 - `--seq_file PATH`: Input FASTA. Use `-` for standard input.
 - `--seq_type dna|protein`: Input sequence type. The default is `dna`.
-- `--model PATH|ALIAS`: Model file path or pretrained alias. Defaults to `esm2-localization-v1` (not yet published); use an explicit checkpoint path or published alias until release.
+- `--model PATH|ALIAS`: Model file path or pretrained alias. Defaults to `esm2-localization-v1`; downloads the baseline checkpoint on first use.
 - `--report PATH`: Output report. Use `-` for standard output. `.json` writes JSON; other suffixes write TSV.
 - `--organism_group unknown|plant|non_plant`: Optional organism group used to constrain targeting-model cTP/lTP predictions. The integrated ten-label model does not mask chloroplast predictions by taxonomy.
 - `--include_features yes|no`: Include internal feature values in the output report.
-- `--model_download yes|no`: Allow checksum-verified downloads for pretrained aliases. The default is `yes`; use `no` for offline-only operation.
+- `--model_download yes|no`: Allow checksum-verified downloads for pretrained aliases. Downloads are enabled unless `CDSKIT_OFFLINE` is set; use `no` for offline-only operation.
 - `--threads INT`: Requested CPU workers/ML threads. `0` detects CPUs available
   to the process (respecting CPU affinity on Linux), up to
   the safety limit (64 by default); small workloads may run serially.
@@ -214,7 +219,7 @@ Offline flags do not bypass checksum validation or make missing assets optional.
 | Alias | Labels | Notes |
 | --- | --- | --- |
 | `targeting5` | `noTP`, `SP`, `mTP`, `cTP`, `lTP` | TargetP-compatible pretrained model; downloaded and checksum-verified on first use |
-| `esm2-localization-v1`, `esm2-localization` | Ten subcellular localization labels | Default ESM2 650M + trained head; reserved, unpublished alias; requires an explicit checkpoint path until release |
+| `esm2-localization-v1`, `esm2-localization` | Ten subcellular localization labels | Default ESM2 650M + baseline Light Attention head; checksum-verified download |
 | `targeting5-perox-deeploc21-et-v1` | `noTP`, `SP`, `mTP`, `cTP`, `lTP`, `p_peroxisome` | Experimental prerelease with a DeepLoc21-trained ExtraTrees peroxisome sequence-label head; downloaded and checksum-verified on first use |
 
 ## Training custom models
@@ -245,7 +250,7 @@ evaluation options.
 
 ## Multi-label evaluation and research
 
-For independently calibrated thresholds, CNN terminal/window comparisons, frozen
+For development-fitted decision thresholds, CNN terminal/window comparisons, frozen
 ESM heads and audited specialist integration, see
 [localization improvements](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-improvements)
 and the [full-data experiment](https://github.com/kfuku52/cdskit/wiki/cdskit-localize-full-experiment).
@@ -258,3 +263,16 @@ for the corrected nine-residue PTS2 definition, legacy model compatibility,
 Published artifacts retain their historical defaults; new staged pipeline models
 default to safe inference with `ensure_one_label=False`. Scores remain unverified
 as calibrated biological probabilities.
+
+## References
+
+Cite the method or resource actually used, in addition to the CDSKIT version and
+command. Papers below do not validate newly trained CDSKIT models or new options.
+
+- Lin Z et al. (2023). Evolutionary-scale prediction of atomic-level protein structure with a language model. *Science* 379:1123–1130. [Paper](https://doi.org/10.1126/science.ade2574) — ESM2 encoder used by frozen-encoder models; CDSKIT does not run the paper’s structure predictor.
+- Stärk H, Dallago C, Heinzinger M, Rost B (2021). Light attention predicts protein location from the language of life. *Bioinformatics Advances* 1:vbab035. [Paper](https://doi.org/10.1093/bioadv/vbab035) — Light Attention architecture adapted for the CDSKIT multilabel head.
+- Thumuluri V et al. (2022). DeepLoc 2.0: multi-label subcellular localization prediction using protein language models. *Nucleic Acids Research* 50:W228–W234. [Paper](https://doi.org/10.1093/nar/gkac278) — Localization labels, sorting-signal data and protein-language-model methodology where used.
+- Ødum M et al. (2024). DeepLoc 2.1: multi-label membrane protein type prediction using protein language models. *Nucleic Acids Research* 52:W215–W220. [Paper](https://doi.org/10.1093/nar/gkae237) — DeepLoc 2.1 data/partition provenance; citing the dataset does not mean CDSKIT executes the DeepLoc predictor.
+- Almagro Armenteros JJ et al. (2019). Detecting sequence signals in targeting peptides using deep learning. *Life Science Alliance* 2:e201900429. [Paper](https://doi.org/10.26508/lsa.201900429) — TargetP 2.0 methodology and targeting-peptide dataset; CDSKIT targeting5 weights are separately trained, not the official TargetP predictor.
+- Flynn CR, Mullen RT, Trelease RN (1998). Mutational analyses of a type 2 peroxisomal targeting signal that is capable of directing oligomeric protein import into tobacco BY-2 glyoxysomes. *The Plant Journal* 16:709–720. [Paper](https://doi.org/10.1046/j.1365-313x.1998.00344.x) — Experimental PTS2 nonapeptide evidence; the CDSKIT motif/window detector is a heuristic.
+- Gonzalez NH et al. (2011). A Single Peroxisomal Targeting Signal Mediates Matrix Protein Import in Diatoms. *PLOS ONE* 6:e25316. [Paper](https://doi.org/10.1371/journal.pone.0025316) — Evidence that PTS2-mediated import is not universal across taxa; motif matches alone do not prove localization.
