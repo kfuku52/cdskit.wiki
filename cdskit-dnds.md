@@ -1,10 +1,10 @@
 # cdskit dnds
 
 Estimate pairwise nonsynonymous (`dN`) and synonymous (`dS`) distances from
-already aligned CDS pairs. This command uses a native NumPy batch implementation
-of Yang--Nielsen (2000), with equal path weights (`weighting=0`), pair-specific
-F3x4 codon frequencies and pair-specific kappa. It does not require PAML and does
-not run protein alignment. It is not weighted-path YN00 or codeml maximum likelihood.
+already aligned CDS pairs. The default `--method yn00` uses a native NumPy
+implementation of Yang–Nielsen (2000), with equal path weights (`weighting=0`),
+pair-specific F3x4 codon frequencies and pair-specific kappa. All methods work
+directly on the supplied codon alignment and run independently of PAML.
 
 ## Input and execution
 
@@ -46,6 +46,63 @@ otherwise unestimable distances are `NA` (empty TSV cells), not zero. Valid zero
 zero. `dS_diagnostic` and `dN_diagnostic` preserve PAML-compatible finite-sample
 diagnostics for audit/comparison; saturated diagnostics are not usable distances.
 Inspect status and retained-codon counts before biological interpretation.
+
+## Optional likelihood methods
+
+Install the `dnds-ml` extra to use the SciPy optimizer:
+
+```bash
+python -m pip install '.[dnds-ml]'
+cdskit dnds --pairs_file pairs.tsv --method gy94 --out_file distances.tsv
+```
+
+`gy94` fits a pairwise Goldman–Yang model with CF3x4 sense-codon frequencies.
+The TSV `method` field is `GY94_CF3x4_pairwise`. It uses the same paired
+deletion and stop rules. `S` and `N` are computed from neutral-model
+site fractions at fitted kappa. An identical retained pair has zero
+distances and unestimated kappa. `rate_boundary` leaves a distance missing
+when the numerical upper bound is reached. Its diagnostic field records
+the fitted bound. `kappa_boundary` indicates that kappa reached an
+optimization limit. Nonconverged fits leave model estimates missing.
+
+Simulation showed lower error for both distances on longer alignments.
+Ratios on short alignments could have much larger errors, and the
+likelihood fit takes substantially more CPU time. [Evaluation and runtime](https://github.com/kfuku52/cdskit/blob/master/docs/dnds-gy94-evaluation-2026-11-11.md)
+
+```bash
+cdskit dnds --pairs_file pairs.tsv --method gy94-regularized --out_file distances-regularized.tsv
+```
+
+`gy94-regularized` adds a Gaussian penalty on the natural log of dN/dS,
+centered at `log(0.5)` with a standard deviation of `1.8`. It shrinks
+weakly determined ratios toward 0.5. Its `method` field is
+`GY94_CF3x4_log_ratio_penalty`. The three-codon example retains all three
+codons, with dS about 0.286, dN about 0.046, and status `kappa_boundary`.
+The penalty improved average ratio error on held-out simulations and
+increased error for the smallest simulated true ratio (0.005).
+[Regularization evaluation](https://github.com/kfuku52/cdskit/blob/master/docs/dnds-gy94-evaluation-2026-11-11.md#regularization)
+
+Either GY94 method accepts `--frequency_model empirical-shrinkage`. This
+blends the observed sense-codon frequencies with the CF3x4 estimates,
+using more of the observed distribution when the alignment supports it.
+With the three-codon example, the command below reports
+`GY94_empirical_shrinkage_log_ratio_penalty`, retains three codons, and
+reports dS about 0.276, dN about 0.054, and status `kappa_boundary`.
+
+```bash
+cdskit dnds --pairs_file pairs.tsv --method gy94-regularized \
+  --frequency_model empirical-shrinkage --out_file distances-shrinkage.tsv
+```
+
+The largest gains were on long simulated alignments with equilibrium
+frequencies outside the CF3x4 model. Average errors increased slightly at
+60 codons. [Frequency evaluation](https://github.com/kfuku52/cdskit/blob/master/docs/dnds-gy94-evaluation-2026-11-11.md#empirical-codon-frequency-shrinkage)
+
+The likelihood CLI uses processes when `--threads` allows at least two
+workers and the input has at least 256 pairs. It uses at most eight
+processes, with at least 128 pairs per process on average. Use `--threads 1`
+to keep fits in one process. Set BLAS threads to one when running several
+workers to limit nested parallelism.
 
 ## Numerical and speed comparison
 
